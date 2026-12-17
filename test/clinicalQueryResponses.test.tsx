@@ -249,6 +249,7 @@ async function populate(
   if (!populateResult) throw new Error('Population returned no result');
   return {
     answers: answersByLinkId(populateResult.populatedResponse),
+    encounter: populateResult.populatedResponse.encounter,
     requests: adapter.requests.map((r) => requestKey(r.query)).sort()
   };
 }
@@ -349,9 +350,13 @@ describe('Clinical query responses', () => {
     expect(misplaced).toEqual([]);
   });
 
-  test('accepts an encounter launch context, which no answer or request depends on', async () => {
-    const { answers: full, requests: fullRequests } = await populateFull();
-    const { answers, requests } = await populate(undefined, {
+  test('copies the encounter launch context to the response; no answer or request depends on it', async () => {
+    const {
+      answers: full,
+      encounter: fullEncounter,
+      requests: fullRequests
+    } = await populateFull();
+    const { answers, encounter, requests } = await populate(undefined, {
       resourceType: 'Encounter',
       id: 'encounter-1',
       status: 'in-progress',
@@ -359,6 +364,11 @@ describe('Clinical query responses', () => {
         system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode',
         code: 'AMB'
       }
+    });
+    expect(fullEncounter).toBeUndefined();
+    expect(encounter).toEqual({
+      type: 'Encounter',
+      reference: 'Encounter/encounter-1'
     });
     expect(answers).toEqual(full);
     expect(requests).toEqual(fullRequests);

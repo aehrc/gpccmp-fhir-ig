@@ -83,7 +83,7 @@ Every query is checked by **requests** (each sent exactly once, with the exact U
 | `patient` | 29 initial expressions, every query URL | patient details, no fixed address; every query and request test |
 | `user` | `practitioner-name` calculation; saved response `author` | practitioner calculations; saved response |
 | `gpccmppractitionerrole` | Read as `PractitionerRole/{id}`; `PractitionerRoleLocation` URL; practitioner phone, email and provider-number calculations | requests; `failed PractitionerRole launch-context read`; practitioner calculations |
-| `encounter` | Declared, but nothing in the Questionnaire reads it | encounter |
+| `encounter` | Copied to `QuestionnaireResponse.encounter`; no item or query reads it | encounter |
 
 ## Population contexts
 

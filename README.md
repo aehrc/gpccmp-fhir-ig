@@ -44,8 +44,8 @@ Tests find items by `linkId` and check the visible form, the QuestionnaireRespon
   2026-08-17 12:00 Australia/Sydney. Only `Date` is faked, and it keeps advancing, so the
   renderer's debounced updates still run. Fixture dates are fixed (for example, the completed plan
   is dated 2026-02-18).
-- **Timezone:** the npm scripts set `TZ=Australia/Sydney`, and form tests refuse to run in any
-  other timezone.
+- **Timezone:** the npm scripts set `TZ=Australia/Sydney` with `cross-env`, so they also run on
+  Windows, and form tests refuse to run in any other timezone.
 - **Screen size:** each form suite sets its viewport (1280×900 by default, 600×900 for the
   smaller-screen cases).
 - **Clinical requests:** the toolkit's `fetchResourceCallback` serves fixtures by exact query

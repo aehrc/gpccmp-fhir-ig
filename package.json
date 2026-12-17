@@ -12,10 +12,10 @@
     "pretypecheck": "npm run generate",
     "typecheck": "tsc --noEmit",
     "pretest": "npm run generate",
-    "test": "TZ=Australia/Sydney vitest run",
+    "test": "cross-env TZ=Australia/Sydney vitest run",
     "browser:serve": "vite --config vite.browser.config.ts",
     "pretest:browser": "npm run generate",
-    "test:browser": "TZ=Australia/Sydney playwright test"
+    "test:browser": "cross-env TZ=Australia/Sydney playwright test"
   },
   "devDependencies": {
     "@aehrc/questionnaire-test-toolkit": "0.2.0",
@@ -30,6 +30,7 @@
     "@types/node": "24.0.0",
     "@types/react": "18.3.18",
     "@types/react-dom": "18.3.5",
+    "cross-env": "10.1.0",
     "fhirclient": "2.6.3",
     "fsh-sushi": "3.20.1",
     "jsdom": "29.0.1",
