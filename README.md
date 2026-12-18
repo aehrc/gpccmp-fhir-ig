@@ -46,6 +46,9 @@ Tests find items by `linkId` and check the visible form, the QuestionnaireRespon
   is dated 2026-02-18).
 - **Timezone:** the npm scripts set `TZ=Australia/Sydney` with `cross-env`, so they also run on
   Windows, and form tests refuse to run in any other timezone.
+- **Timeout:** each test may take up to 120 s. Most take 10–40 s on a laptop because each test
+  renders the whole form. If a test times out on a slower machine, run
+  `npm test -- --testTimeout=240000`.
 - **Screen size:** each form suite sets its viewport (1280×900 by default, 600×900 for the
   smaller-screen cases).
 - **Clinical requests:** the toolkit's `fetchResourceCallback` serves fixtures by exact query

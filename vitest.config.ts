@@ -25,7 +25,9 @@ export default defineConfig({
     setupFiles: ['./test/setup.ts'],
     include: ['test/**/*.test.tsx'],
     fileParallelism: false,
-    testTimeout: 40000,
+    // Each test renders the whole form, and every answer recalculates it in jsdom. CI takes up
+    // to ~15 s a test, but a busy or slower laptop takes 40-50 s, so leave room for that.
+    testTimeout: 120000,
     server: {
       deps: {
         // Installed packages need Vite's CSS and directory-import handling.
