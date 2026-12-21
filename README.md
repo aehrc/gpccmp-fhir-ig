@@ -69,3 +69,20 @@ server's searches, persistence or SMART launch.
 `.github/workflows/questionnaire-tests.yml` runs on pushes and pull requests. The `test` job
 generates the Questionnaire, typechecks and runs `npm test` (about 20 minutes). The `browser` job
 runs `npm run test:browser` and uploads `browser-results/` if it fails.
+
+## Linting the Questionnaire
+
+Use the Node.js version specified in `.nvmrc`, then run:
+
+```sh
+nvm use
+npm ci
+npm run lint
+```
+
+This compiles the IG with SUSHI and checks the Questionnaire's expressions with
+[sdc-questionnaire-lint](https://aehrc.github.io/sdc-questionnaire-lint/) and its
+Smart Forms plugin.
+
+CI reports findings as annotations and a job summary. Findings do not fail the
+check; installation, compilation and linter setup failures do.

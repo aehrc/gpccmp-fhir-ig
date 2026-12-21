@@ -1,5 +1,5 @@
 {
-  "name": "gpccmp-fhir-ig-tests",
+  "name": "gpccmp-fhir-ig",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,6 +9,7 @@
   "scripts": {
     "pregenerate": "node -e \"require('node:fs').rmSync('fsh-generated', { recursive: true, force: true })\"",
     "generate": "sushi . && node test/check-questionnaire.mjs",
+    "lint": "npm run generate && sdc-lint lint",
     "pretypecheck": "npm run generate",
     "typecheck": "tsc --noEmit",
     "pretest": "npm run generate",
@@ -20,6 +21,8 @@
   "devDependencies": {
     "@aehrc/questionnaire-test-toolkit": "0.2.0",
     "@aehrc/sdc-populate": "^4.7.3",
+    "@aehrc/sdc-questionnaire-lint": "0.1.0",
+    "@aehrc/sdc-questionnaire-lint-plugin-smart-forms": "0.1.0",
     "@aehrc/smart-forms-renderer": "1.6.0",
     "@playwright/test": "1.60.0",
     "@tanstack/react-query": "5.90.5",
