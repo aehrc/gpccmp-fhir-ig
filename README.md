@@ -1,5 +1,10 @@
 # GP Chronic Condition Management Plan FHIR Implementation Guide
 
+## IG Website
+
+The CI build of the GP Chronic Condition Management Plan FHIR Implementation Guide can be found here:
+https://build.fhir.org/ig/aehrc/gpccmp-fhir-ig/branches/master/index.html
+
 ## Questionnaire tests
 
 Use Node.js 24 (`nvm use`) and npm:
