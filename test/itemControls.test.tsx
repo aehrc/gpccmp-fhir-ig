@@ -86,6 +86,15 @@ async function keyboardSelect(scope: HTMLElement, id: string, display: string) {
     input.focus();
     fireEvent.change(input, { target: { value: display } });
   });
+  // The typed text is saved as a string answer after a delay, and the drop-down then resets its
+  // highlighted option. Wait for the field to show that answer (the search icon goes) first.
+  await waitFor(
+    () =>
+      expect(
+        requireItem(scope, id).querySelector('[data-testid="SearchIcon"]')
+      ).toBeNull(),
+    { timeout: 10000 }
+  );
   const option = await screen.findByRole(
     'option',
     { name: display },
