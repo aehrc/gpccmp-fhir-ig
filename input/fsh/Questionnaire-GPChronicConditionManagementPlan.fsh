@@ -41,12 +41,6 @@ Description: "GP Chronic Condition Management Plan"
 * extension[variable][=].valueExpression.language = #application/x-fhir-query
 * extension[variable][=].valueExpression.expression = "QuestionnaireResponse?questionnaire=http://www.health.gov.au/assessments/GPChronicConditionManagementPlan&status=completed,amended&_count=1&_sort=-authored&patient={{%patient.id}}"
 
-// This needs to be removed once support for PractitionerRole launch context is supported. This is a workaround, however, it could lead to issues if the user has multiple PractitionerRoles.
-/*
-* extension[variable][+].valueExpression.name = "PractitionerRole"
-* extension[variable][=].valueExpression.language = #application/x-fhir-query
-* extension[variable][=].valueExpression.expression = "PractitionerRole?practitioner={{%user.id}}"
-*/
 * extension[variable][+].valueExpression.name = "PractitionerRoleLocation"
 * extension[variable][=].valueExpression.language = #application/x-fhir-query
 * extension[variable][=].valueExpression.expression = "PractitionerRole?_id={{%gpccmppractitionerrole.id}}&_include=PractitionerRole:location"
